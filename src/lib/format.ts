@@ -2,15 +2,11 @@ import { supabase } from "@/integrations/supabase/client";
 
 export function photoUrl(
   path: string | null | undefined,
-  opts: { width?: number; quality?: number } = {}
+  _opts: { width?: number; quality?: number } = {}
 ): string | null {
   if (!path) return null;
   if (path.startsWith("http")) return path;
-  const width = opts.width ?? 600;
-  const quality = opts.quality ?? 70;
-  const { data } = supabase.storage.from("patri-photos").getPublicUrl(path, {
-    transform: { width, quality, resize: "cover" },
-  });
+  const { data } = supabase.storage.from("patri-photos").getPublicUrl(path);
   return data.publicUrl;
 }
 
